@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aaru ❤️</title>
+<style>
+body{margin:0;font-family:Georgia,serif;background:#f7f1df;display:flex;justify-content:center;align-items:center;min-height:100vh;text-align:center}
+.card{background:white;width:90%;max-width:700px;padding:40px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+button{padding:12px 22px;margin:10px;font-size:18px;border:none;border-radius:12px;cursor:pointer}
+#yes{background:#4CAF50;color:white}
+#no{background:#ff5f5f;color:white;position:relative}
+h1{color:#6b4f2a}
+</style>
+</head>
+<body>
+<div class="card" id="content">
+<h1>⚡ Ministry of Magic Notice ⚡</h1>
+<p>Dear Aaru,</p>
+<p>After questioning several owls, three house elves, and one very suspicious Sorting Hat...</p>
+<p>We have discovered that Hubby might have a tiny crush on you.</p>
+<h2>Will you be Hubby's Valentine? ❤️</h2>
+<button id="yes">YES 💚</button>
+<button id="no">NO 😤</button>
+<p id="msg"></p>
+</div>
+<script>
+let clicks=0;
+const messages=["Princess, are you sure? 🤨","Motu, that seems incorrect.","The Marauder's Map says try again."];
+const noBtn=document.getElementById("no");
+const msg=document.getElementById("msg");
+noBtn.onclick=function(){
+if(clicks<3){
+msg.innerText=messages[clicks];
+let x=Math.random()*300-150; let y=Math.random()*150-75;
+noBtn.style.transform=`translate(${x}px,${y}px)`;
+clicks++;
+}else{
+document.getElementById("content").innerHTML=`<h1>🥺 Oh No...</h1><p>You clicked no...</p><p>Hubby has been spotted crying near the Black Lake.</p><p>Even the Dementors feel bad.</p><h2>Was that your final answer?</h2><button onclick="ending()">Actually... YES ❤️</button><button onclick="fakeNo()">Still No 😤</button>`;
+}};
+document.getElementById("yes").onclick=function(){
+document.getElementById("content").innerHTML=`<h1>🦉 Owl Delivery Service</h1><p id="owlText">An owl has been dispatched...</p>`;
+setTimeout(()=>{document.getElementById("owlText").innerHTML="🦉 Owl located Princess...";},2000);
+setTimeout(()=>{document.getElementById("owlText").innerHTML="📜 Letter successfully delivered.";},4000);
+setTimeout(()=>{letterPage();},6000);
+};
+function letterPage(){
+document.getElementById("content").innerHTML=`<h1>📜 Hogwarts Letter</h1><p>Dear Aaru,</p><p>Congratulations.</p><p>You have been shortlisted for the prestigious role of:</p><h2>Hubby's Official Valentine ❤️</h2><p>Before acceptance, please complete a magical assessment.</p><button onclick="question1()">Open Assessment</button>`;
+}
+function question1(){
+document.getElementById("content").innerHTML=`<h1>🎩 Sorting Hat Assessment</h1><p>Which title suits you best?</p><button onclick="question2()">Princess 👑</button><button onclick="question2()">Motu 🍔</button><button onclick="question2()">Smol Kid 🍼</button><button onclick="question2()">All Of The Above 😎</button>`;
+}
+function question2(){
+document.getElementById("content").innerHTML=`<h1>🦉 Owl Certification</h1><p>An owl arrives carrying snacks.</p><p>What do you do?</p><button onclick="question3()">Share with Hubby</button><button onclick="question3()">Share with Princess</button><button onclick="question3()">Share with Motu</button><button onclick="question3()">Eat Everything 😭</button>`;
+}
+function question3(){
+document.getElementById("content").innerHTML=`<h1>🔮 Mirror Of Erised</h1><p>The Mirror reveals your deepest desire.</p><p>What do you see?</p><button onclick="scanPage()">Unlimited Chocolate 🍫</button><button onclick="scanPage()">A Sleeping Day 😴</button><button onclick="scanPage()">A Cute Future ❤️</button><button onclick="scanPage()">Hubby Being Less Dramatic 😭</button>`;
+}
+function scanPage(){
+document.getElementById("content").innerHTML=`<h1>⚡ Compatibility Scan</h1><p>Scanning...</p><h2>██████████ 100%</h2><p>Checking Results...</p>`;
+setTimeout(()=>{ending();},2500);
+}
+function fakeNo(){
+document.getElementById("content").innerHTML=`<h1>🧙 Consulting Dumbledore...</h1><h2>██████████ 100%</h2><p>Dumbledore disagrees.</p>`;
+setTimeout(()=>{ending();},2500);
+}
+function ending(){
+document.getElementById("content").innerHTML=`<h1>🎉 ACCEPTANCE CONFIRMED 🎉</h1><h2>Dear Aaru ❤️</h2><p>You have officially been accepted as Hubby's Valentine.</p><hr><p>✅ Princess Certified</p><p>✅ Motu Approved</p><p>✅ Smol Kid Verified</p><p>✅ Valentine Material</p><p>✅ Ministry Approved</p><hr><p>❤️ Unlimited affection</p><p>🍫 Emergency chocolate support</p><p>🦉 Priority owl delivery</p><p>⚡ Protection from Dementors</p><p>😭 Unlimited Hubby silliness</p><h2>Mischief Managed ❤️</h2>`;
+}
+</script>
+</body>
+</html>
